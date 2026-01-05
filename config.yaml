@@ -1,0 +1,33 @@
+server:
+  listen: 8080
+  workers: 4
+
+  upstreams:
+    - id: todos
+      url: https://jsonplaceholder.typicode.com
+
+    - id: posts
+      url: https://jsonplaceholder.typicode.com
+
+    - id: comments
+      url: https://jsonplaceholder.typicode.com
+
+  headers:
+    - key: x-forward-for
+      value: "$ip"
+
+    - key: Authorization
+      value: "Bearer xyz"
+
+  rules:
+    - path: /todos
+      upstreams:
+        - todos
+
+    - path: /posts
+      upstreams:
+        - posts
+
+    - path: /comments
+      upstreams:
+        - comments
